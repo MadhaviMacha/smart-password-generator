@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Create strong, unique passwords with a secure password generator."
+    />
+    <title>Smart Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="generator-card" aria-labelledby="page-title">
+        <header class="card-header">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+            </svg>
+          </div>
+          <h1 id="page-title">Smart Password Generator</h1>
+          <p>Create strong, unique passwords in one click.</p>
+        </header>
+
+        <section class="password-section" aria-label="Generated password">
+          <div class="password-box">
+            <output id="password-output" aria-live="polite"></output>
+            <button
+              class="icon-button"
+              id="copy-button"
+              type="button"
+              aria-label="Copy password to clipboard"
+              title="Copy password"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2" />
+                <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="strength">
+            <div class="strength-heading">
+              <span>Password strength</span>
+              <span id="strength-label" class="strength-label">—</span>
+            </div>
+            <div
+              id="strength-meter"
+              class="strength-meter"
+              role="progressbar"
+              aria-label="Password strength"
+              aria-valuemin="0"
+              aria-valuemax="4"
+              aria-valuenow="0"
+            >
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="length-section" aria-labelledby="length-heading">
+          <div class="section-heading">
+            <label id="length-heading" for="length-slider">Password length</label>
+            <output id="length-value" for="length-slider">16</output>
+          </div>
+          <input
+            id="length-slider"
+            type="range"
+            min="8"
+            max="32"
+            value="16"
+            step="1"
+          />
+          <div class="range-limits" aria-hidden="true">
+            <span>8</span>
+            <span>32</span>
+          </div>
+        </section>
+
+        <fieldset class="options">
+          <legend>Character types</legend>
+          <label class="option-row" for="uppercase">
+            <span class="option-copy">
+              <span class="option-name">Uppercase</span>
+              <span class="option-example">(A–Z)</span>
+            </span>
+            <input id="uppercase" name="character-type" type="checkbox" checked />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="option-row" for="lowercase">
+            <span class="option-copy">
+              <span class="option-name">Lowercase</span>
+              <span class="option-example">(a–z)</span>
+            </span>
+            <input id="lowercase" name="character-type" type="checkbox" checked />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="option-row" for="numbers">
+            <span class="option-copy">
+              <span class="option-name">Numbers</span>
+              <span class="option-example">(0–9)</span>
+            </span>
+            <input id="numbers" name="character-type" type="checkbox" checked />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <label class="option-row" for="symbols">
+            <span class="option-copy">
+              <span class="option-name">Symbols</span>
+              <span class="option-example">(!@#$%&amp;*)</span>
+            </span>
+            <input id="symbols" name="character-type" type="checkbox" checked />
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+          <p id="option-message" class="option-message" aria-live="polite"></p>
+        </fieldset>
+
+        <button id="generate-button" class="generate-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 7v5h-5M4 17v-5h5" />
+            <path d="M5.5 9a7 7 0 0 1 11.6-2L20 12M4 12l2.9 5a7 7 0 0 0 11.6-2" />
+          </svg>
+          Generate password
+        </button>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true">
+      <span class="toast-icon" aria-hidden="true">✓</span>
+      <span id="toast-message">Copied to clipboard!</span>
+      <button id="toast-dismiss" type="button" aria-label="Dismiss notification">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  </body>
+</html>
